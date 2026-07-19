@@ -1,0 +1,89 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Pilotaje y Apoyo — CotizAir</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/customs.css' %}">
+</head>
+<body>
+  {% include "includes/navbar.html" %}
+
+  <div class="ml-responsive py-4">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="h4 mb-0 d-flex align-items-center gap-2">
+          <i class="bi bi-sliders2-vertical"></i>
+          Pilotaje y Apoyo en Tierra
+        </h1>
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard' %}">
+          <i class="bi bi-arrow-left"></i> Volver
+        </a>
+      </div>
+
+      <div id="msg" class="alert d-none" role="alert"></div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-7">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">
+              Importe a pagar
+            </div>
+            <div class="card-body">
+              <form id="formPA" class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Pilotaje</label>
+                  <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input class="form-control"
+                           name="Pilotaje"
+                           id="inpPilotaje"
+                           type="number"
+                           step="0.01"
+                           min="0"
+                           required
+                           placeholder="0,00">
+                  </div>
+                  <div class="form-text">Monto por hectárea de pilotaje.</div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Apoyo en Tierra</label>
+                  <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input class="form-control"
+                           name="Apoyo"
+                           id="inpApoyo"
+                           type="number"
+                           step="0.01"
+                           min="0"
+                           required
+                           placeholder="0,00">
+                  </div>
+                  <div class="form-text">Monto por hora de apoyo en tierra.</div>
+                </div>
+
+                <div class="col-12">
+                  <button id="btnGuardar" class="btn btn-primary">
+                    <i class="bi bi-check2-circle"></i> Guardar cambios
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+  {% include 'includes/api-ext.html' %}
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/usuarios/pilotaje_apoyo.js' %}"></script>
+</body>
+</html>

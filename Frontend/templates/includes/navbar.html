@@ -1,0 +1,141 @@
+{% load static %}
+
+<div class="bg-primario position-sticky top-0 w-100 z-1 d-block d-xl-none">
+    <nav class="navbar shadow-sm px-3 ">
+      <button class="btn btn-secundario" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+        <i class="bi bi-list"></i> 
+      </button>
+      <img src="{% static 'img/logo_cotizair_icon.png' %}" alt="Logo de CotizAir" style="width: 2em; height: auto;">
+    </nav>
+</div>
+
+<div class="offcanvas offcanvas-bottom border-0" tabindex="-1" id="climaMobileOffcanvas" aria-labelledby="climaMobileOffcanvasLabel" style="height: auto; max-height: 85vh; background: rgba(240, 248, 255, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 -10px 25px rgba(0,0,0,0.1);">
+  <div class="offcanvas-header border-bottom pb-2 pt-3 px-3" style="border-color: rgba(0,0,0,0.1) !important;">
+    <div class="w-100 d-flex justify-content-end">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+  </div>
+  <div class="offcanvas-body p-0" style="scrollbar-width: none;"> 
+    <div class="contenedor-clima-api"></div>
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-start bg-primario" tabindex="-1" id="sidebarMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Usuario</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2">
+      <a href="{% url 'dashboard' %}" class="btn btn-outline-oscuro w-100 text-start {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><i class="bi bi-layout-text-window"></i> Inicio</a>
+      <a href="{% url 'nueva-cotizacion' %}" class="btn btn-outline-oscuro w-100 text-start {% if request.resolver_match.url_name == 'nueva-cotizacion' %}active{% endif %}"><i class="bi bi-plus-circle-fill"></i> Nueva Cotización</a>
+      
+      <div class="dropdown w-100">
+        <a href="#" class="btn btn-outline-oscuro w-100 text-start dropdown-toggle {% if request.resolver_match.url_name in 'aeronaves,combustibles,aceites' %}active{% endif %}" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+          <img src="{% static 'img/helix.png' %}" class="nav-icon-img" alt="Icono Hélice"> Administrar Aeronaves
+        </a>
+        <ul class="dropdown-menu w-100 border-0 shadow-sm mt-1" style="background-color: #f0f8ff;">
+          <li><a class="dropdown-item" href="{% url 'aeronaves' %}">Aeronaves</a></li>
+          <li><a class="dropdown-item" href="{% url 'combustibles' %}">Combustible</a></li>
+          <li><a class="dropdown-item" href="{% url 'aceites' %}">Aceite</a></li>
+        </ul>
+      </div>
+      
+      <a href="{% url 'historiales-metricas' %}" class="btn btn-outline-oscuro w-100 text-start {% if request.resolver_match.url_name == 'historiales-metricas' %}active{% endif %}"><i class="bi bi-graph-up-arrow"></i> Historial y Métricas</a>
+      
+      <div class="dropdown w-100">
+        <a href="#" class="btn btn-outline-oscuro w-100 text-start dropdown-toggle {% if request.resolver_match.url_name in 'pilotaje-apoyo,seguros-intereses,gestion_tiempos' %}active{% endif %}" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+          <i class="bi bi-sliders2-vertical"></i> Otros Parámetros
+        </a>
+        <ul class="dropdown-menu w-100 border-0 shadow-sm mt-1" style="background-color: #f0f8ff;">
+          <li><a class="dropdown-item" href="{% url 'pilotaje-apoyo' %}">Pilotaje y Apoyo en Tierra</a></li>
+          <li><a class="dropdown-item" href="{% url 'seguros-intereses' %}">Seguro e Intereses sobre el Capital</a></li>
+          <li><a class="dropdown-item" href="{% url 'gestion_tiempos' %}">Tiempos</a></li>
+          <li><a class="dropdown-item" href="{% url 'gestion_productos' %}">Productos</a></li>
+          <li><a class="dropdown-item" href="{% url 'gestion_clientes' %}">Cliente</a></li>
+        </ul>
+      </div>
+      
+      <a href="{% url 'configuraciones' %}" class="btn btn-outline-oscuro w-100 text-start {% if request.resolver_match.url_name == 'configuraciones' %}active{% endif %}">
+        <i class="bi bi-gear-fill"></i> Configuración
+      </a>
+      
+      <a href="#" id="logoutButton" class="btn btn-outline-danger w-100 text-start mt-3" data-login-url="{% url 'login' %}">
+        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+      </a>
+    </div>
+</div> 
+
+<div class="position-fixed bottom-0 w-100 z-1 d-block d-xl-none">
+  <nav class="bg-primario d-flex flex-center nav-inf">
+    
+    <a href="{% url 'aeronaves' %}" class="nav-inf-item btn w-100 {% if request.resolver_match.url_name == 'aeronaves' %}active{% endif %}">
+      <img src="{% static 'img/helix.png' %}" class="nav-icon-img" alt="Icono Hélice">
+    </a>
+    <a href="{% url 'dashboard' %}" class="nav-inf-item btn w-100 {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+      <i class="bi bi-layout-text-window"></i>
+    </a>
+    <a href="{% url 'nueva-cotizacion' %}" class="nav-inf-item btn w-100 {% if request.resolver_match.url_name == 'nueva-cotizacion' %}active{% endif %}">
+      <i class="bi bi-plus-circle-fill"></i>
+    </a>
+    <a href="{% url 'historiales-metricas'%}" class="nav-inf-item btn w-100 {% if request.resolver_match.url_name == 'historiales-metricas' %}active{% endif %}">
+      <i class="bi bi-graph-up-arrow"></i>
+    </a>
+    <button class="nav-inf-item btn w-100 border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#climaMobileOffcanvas" aria-controls="climaMobileOffcanvas">
+      <i class="bi bi-cloud-sun"></i>
+    </button>
+  </nav>
+</div>
+
+<div class="bg-primario opacity-75 position-fixed top-0 left-0 w-20 h-100 p-3 z-1 d-none d-xl-block">
+  <nav class="navbar navbar-expand-lg bg-body-opacity-0">
+    <div class="container-fluid flex-column">
+      <a class="navbar-brand" href="{% url 'dashboard' %}">
+        <img src="{% static 'img/logo.png' %}" alt="Logo de CotizAir" style="max-width: 250px;">
+      </a>
+      <div class="mt-3">
+        <ul class="navbar-nav flex-column mt-3 gap-2">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" aria-current="page" href="{% url 'dashboard' %}"><i class="bi bi-layout-text-window "></i> Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'nueva-cotizacion' %}active{% endif %}" href="{% url 'nueva-cotizacion' %}"><i class="bi bi-plus-circle-fill"></i> Nueva Cotización</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name in 'aeronaves,combustibles,aceites' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="{% static 'img/helix.png' %}" class="nav-icon-img" alt="Icono Hélice">Administrar Aeronaves
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'aeronaves' %}">Aeronaves</a></li>
+              <li><a class="dropdown-item" href="{% url 'combustibles' %}">Combustible</a></li>
+              <li><a class="dropdown-item" href="{% url 'aceites' %}">Aceite</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'historiales-metricas' %}active{% endif %}" href="{% url 'historiales-metricas' %}"><i class="bi bi-graph-up-arrow"></i> Historial y Métricas</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name in 'pilotaje-apoyo,seguros-intereses,gestion_tiempos,gestion_productos,gestion_clientes' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-sliders2-vertical"></i> Otros Parámetros</a>
+            <ul class="dropdown-menu overflow-auto" style="max-height:60vh; z-index:2000;">
+              <li><a class="dropdown-item" href="{% url 'pilotaje-apoyo' %}">Pilotaje y Apoyo en Tierra</a></li>
+              <li><a class="dropdown-item" href="{% url 'seguros-intereses' %}">Seguro e Intereses sobre el Capital</a></li>
+              <li><a class="dropdown-item" href="{% url 'gestion_tiempos' %}">Tiempos</a></li>
+              <li><a class="dropdown-item" href="{% url 'gestion_productos' %}">Productos</a></li>
+              <li><a class="dropdown-item" href="{% url 'gestion_clientes' %}">Cliente</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'configuraciones' %}active{% endif %}" href="{% url 'configuraciones' %}"><i class="bi bi-gear-fill"></i> Configuración</a>
+          </li>
+        </ul>
+
+        <a href="#" id="logoutButton" class="btn btn-outline-danger w-100 text-start mt-3" data-login-url="{% url 'login' %}">
+          <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+{% include "includes/runtime-config.html" %}
+<script src="{% static 'js/logout.js' %}"></script>

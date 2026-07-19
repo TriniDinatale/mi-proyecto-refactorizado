@@ -1,0 +1,970 @@
+{
+	"info": {
+		"_postman_id": "451be583-f031-43f3-ad5a-813bfd599b5d",
+		"name": "CotizAir - Local API (sin auth) - FULL",
+		"description": "Colección para probar endpoints de Aeronaves y Costos Operativos en entorno local sin autenticación (Bootstrap/Django).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48005416",
+		"_collection_link": "https://gasparm93-3248723.postman.co/workspace/Gaspar-Mansilla's-Workspace~01614a3d-cd53-4a8b-898c-71d30bb471ef/collection/48005416-451be583-f031-43f3-ad5a-813bfd599b5d?action=share&source=collection_link&creator=48005416"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Ping costos-operativos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/costos-operativos/ping/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"costos-operativos",
+								"ping",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Catálogos Costos Operativos",
+			"item": [
+				{
+					"name": "Combustibles - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/combustibles/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"combustibles",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Combustibles - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Avgas 100LL\",\n  \"tipo\": \"AVGAS\",\n  \"precio\": \"1.15\",\n  \"vigente_desde\": \"2025-01-01\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/combustibles/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"combustibles",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Combustibles - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/combustibles/{{combustibleId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"combustibles",
+								"{{combustibleId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Combustibles - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"precio\": \"1.22\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/combustibles/{{combustibleId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"combustibles",
+								"{{combustibleId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Combustibles - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/combustibles/{{combustibleId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"combustibles",
+								"{{combustibleId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aceites - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aceites/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aceites",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aceites - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"15W-50 Sintético\",\n  \"tipo\": \"SINTETICO\",\n  \"precio\": \"0.25\",\n  \"vigente_desde\": \"2025-01-01\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aceites/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aceites",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aceites - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aceites/{{aceiteId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aceites",
+								"{{aceiteId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aceites - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"precio\": \"0.28\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aceites/{{aceiteId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aceites",
+								"{{aceiteId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aceites - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aceites/{{aceiteId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aceites",
+								"{{aceiteId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mano de Obra - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/mano-de-obra/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"mano-de-obra",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mano de Obra - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Pilotaje\",\n  \"importe\": \"120.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/mano-de-obra/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"mano-de-obra",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mano de Obra - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/mano-de-obra/{{moId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"mano-de-obra",
+								"{{moId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mano de Obra - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"importe\": \"140.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/mano-de-obra/{{moId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"mano-de-obra",
+								"{{moId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mano de Obra - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/mano-de-obra/{{moId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"mano-de-obra",
+								"{{moId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Otros Parámetros - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/otros-parametros/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"otros-parametros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Otros Parámetros - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"InteresSobreElCapital\",\n  \"porcentaje\": \"5.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/otros-parametros/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"otros-parametros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Otros Parámetros - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/otros-parametros/{{opId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"otros-parametros",
+								"{{opId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Otros Parámetros - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"porcentaje\": \"6.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/otros-parametros/{{opId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"otros-parametros",
+								"{{opId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Otros Parámetros - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/otros-parametros/{{opId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"otros-parametros",
+								"{{opId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Aeronaves",
+			"item": [
+				{
+					"name": "(Opcional) Rendimientos/Hectáreas x Hora - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/hectareas-x-hora/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"hectareas-x-hora",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "(Opcional) Rendimientos/Hectáreas x Hora - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"valor\": \"325.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/hectareas-x-hora/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"hectareas-x-hora",
+								""
+							]
+						},
+						"description": "Usar si tu backend expone /hectareas-x-hora/. Si migraste a /rendimientos/, usá la carpeta siguiente."
+					},
+					"response": []
+				},
+				{
+					"name": "Aeronaves - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aeronaves/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aeronaves",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aeronaves - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Air Tractor 402\",\n  \"consumo_de_combustible\": \"60.00\",\n  \"consumo_de_aceite_y_recambio\": \"1.20\",\n  \"revision_100horas_y_repuestos\": \"6000.00\",\n  \"tiempo_revision_del_motor\": \"1800.00\",\n  \"costo_revision_del_motor\": \"60000.00\",\n  \"tiempo_revision_helice\": \"1500.00\",\n  \"costo_revision_helice\": \"20000.00\",\n  \"horas_voladas_anuales\": \"800.00\",\n  \"valor_aeronave\": \"450000.00\",\n  \"hectareas_x_hora\": {{id_hectareas_x_hora}},\n  \"volumen_tolva\": \"1500.00\",\n  \"franja_de_cobertura\": \"20.00\",\n  \"velocidad_de_trabajo\": \"180.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aeronaves/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aeronaves",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aeronave - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aeronaves/{{aeronaveId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aeronaves",
+								"{{aeronaveId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aeronave - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"consumo_de_combustible\": \"62.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aeronaves/{{aeronaveId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aeronaves",
+								"{{aeronaveId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aeronave - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/aeronaves/{{aeronaveId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"aeronaves",
+								"{{aeronaveId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Costos Operativos",
+			"item": [
+				{
+					"name": "Costos - LIST (filtros opcionales)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/costos-operativos/?aeronave={{aeronaveId}}&ordering=-creado_en",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"costos-operativos",
+								""
+							],
+							"query": [
+								{
+									"key": "aeronave",
+									"value": "{{aeronaveId}}"
+								},
+								{
+									"key": "ordering",
+									"value": "-creado_en"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Costos - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"aeronave\": {{aeronaveId}},\n  \"combustible_item\": {{combustibleId}},\n  \"aceite_item\": {{aceiteId}},\n  \"mano_de_obra\": \"120.00\",\n  \"repuestos\": \"300.00\",\n  \"intereses_sobre_capital\": \"0\",\n  \"seguro_anual\": \"0\",\n  \"costo_pilotaje\": \"0\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/costos-operativos/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"costos-operativos",
+								""
+							]
+						},
+						"description": "Los campos combustible/aceite/reservas/amortización/total se calculan automáticamente al guardar."
+					},
+					"response": []
+				},
+				{
+					"name": "Costos - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/costos-operativos/{{costoId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"costos-operativos",
+								"{{costoId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Costos - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mano_de_obra\": \"150.00\",\n  \"repuestos\": \"350.00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/costos-operativos/{{costoId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"costos-operativos",
+								"{{costoId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Costos - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/costos-operativos/{{costoId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"costos-operativos",
+								"{{costoId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Usuarios (CRUD simple sin auth)",
+			"item": [
+				{
+					"name": "Usuarios - LIST",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/usuarios/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"usuarios",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuarios - CREATE",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Admin\",\n  \"apellido\": \"Demo\",\n  \"email\": \"admin+demo@cotizair.test\",\n  \"password\": \"Clave1234\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/usuarios/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"usuarios",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario - DETAIL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/usuarios/{{usuarioId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"usuarios",
+								"{{usuarioId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario - UPDATE (PATCH)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Admin Editado\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/usuarios/{{usuarioId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"usuarios",
+								"{{usuarioId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario - DELETE",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiPrefixTrim}}/usuarios/{{usuarioId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"{{apiPrefixTrim}}",
+								"usuarios",
+								"{{usuarioId}}",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:8000"
+		},
+		{
+			"key": "apiPrefixTrim",
+			"value": "api"
+		},
+		{
+			"key": "id_hectareas_x_hora",
+			"value": "1"
+		},
+		{
+			"key": "aeronaveId",
+			"value": "1"
+		},
+		{
+			"key": "costoId",
+			"value": "1"
+		},
+		{
+			"key": "usuarioId",
+			"value": "1"
+		},
+		{
+			"key": "moId",
+			"value": "1"
+		},
+		{
+			"key": "opId",
+			"value": "1"
+		},
+		{
+			"key": "combustibleId",
+			"value": "1"
+		},
+		{
+			"key": "aceiteId",
+			"value": "1"
+		}
+	]
+}

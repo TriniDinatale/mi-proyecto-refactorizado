@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Gestión de Combustibles</title>
+  <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/customs.css' %}">
+</head>
+<body class="bg-light">
+  {% include "includes/navbar.html" %} <!-- Importamos el navbar.html -->
+
+  <div class="ml-responsive" >
+
+    <div class="container bg-white p-5 rounded-4 shadow-lg">
+    <h1 class="text-center mb-4 fw-bold text-primary border-bottom border-2 pb-2">
+      Gestión de Combustibles
+    </h1>
+
+    <!-- SECCIÓN LISTADO -->
+    <div id="seccionListado">
+      <div id="listaCombustibles" class="d-flex flex-column gap-3">
+        <!-- El contenido se cargará por JS -->
+      </div>
+
+      <div class="text-center mt-4">
+        <button id="btnNuevoCombustible" class="btn btn-primary btn-lg fw-bold shadow">
+          ➕ Agregar Nuevo Combustible
+        </button>
+      </div>
+    </div>
+
+    <!-- SECCIÓN FORMULARIO -->
+    <div id="seccionFormulario" class="d-none">
+      <form id="formCombustible" class="mt-4 p-4 border rounded bg-light shadow-sm" novalidate>
+        <input type="hidden" id="combustibleId" value="">
+
+        <div class="mb-3">
+          <label for="nombre" class="form-label fw-bold">Nombre del Combustible:</label>
+          <input id="nombre" type="text" required class="form-control" placeholder="Ej: Avgas 100LL">
+           <div class="invalid-feedback">
+            Por favor, ingrese un nombre.
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="tipo" class="form-label fw-bold">Tipo:</label>
+            <input id="tipo" type="text" required class="form-control" placeholder="Ej: AVGAS">
+             <div class="invalid-feedback">
+              Por favor, ingrese un tipo.
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="precio" class="form-label fw-bold">Precio ($):</label>
+            <input id="precio" type="number" step="0.01" required class="form-control" min="0" value="0">
+             <div class="invalid-feedback">
+              Por favor, ingrese un precio válido (mayor o igual a 0).
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+             <label for="vigenteDesde" class="form-label fw-bold">Precio Vigente Desde:</label>
+             <input id="vigenteDesde" type="date" class="form-control">
+             <!-- Este campo no es 'required' según tu modelo (null=True, blank=True) -->
+          </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+          <button type="button" id="btnCancelar" class="btn btn-secondary px-4">
+            Cancelar
+          </button>
+          <button type="submit" id="btnGuardar" class="btn btn-success fw-bold px-4">
+            Guardar Combustible
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
+  {% include 'includes/api-ext.html' %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="{% static 'js/aeronaves/combustibles.js'%}"></script>
+</body>
+</html>

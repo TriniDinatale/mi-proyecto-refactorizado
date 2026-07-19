@@ -1,0 +1,135 @@
+{% load static %} <!-- Importante para usar los archivos de la carpeta static -->
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light"> <!-- Usamos el modo claro de bootstrap -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Necesario para adaptarlo a la version movile -->
+    <title>Document</title>
+    <!-- Links de bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- importamos el archivo customs.css -->
+    <link rel="stylesheet" href="{% static 'css/customs.css' %}">
+</head>
+<body>
+  
+  {% include "includes/navbar.html" %} <!-- Importamos el navbar.html -->
+
+  <div class="ml-responsive" >
+    <div class="bg-gray-50 min-h-screen flex flex-col items-center py-10">
+        
+  
+    <div class="w-full max-w-4xl bg-white p-8 rounded-3xl shadow-2xl">
+    <h1 class="text-3xl font-extrabold text-center mb-8 text-blue-600 border-b-4 border-blue-100 pb-3">✈️ Gestión de Aeronaves</h1>
+
+    <div id="seccionListado">
+      <div id="listaAeronaves" class="space-y-4"></div>
+      <div class="text-center mt-8">
+        <button id="btnNuevaAeronave" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105 font-bold">
+          ➕ Agregar Nueva Aeronave
+        </button>
+      </div>
+    </div>
+
+    <div id="seccionFormulario" class="hidden">
+      <form id="formAeronave" class="space-y-6 p-6 border border-gray-200 rounded-xl bg-gray-50 shadow-inner">
+        <input type="hidden" id="aeronaveId" value="">
+
+        <div>
+          <label class="block font-bold text-gray-700 mb-1">Nombre:</label>
+          <input id="nombre" type="text" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Tipo de Combustible:</label>
+            <select id="tipoCombustible" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Tipo de Aceite:</label>
+            <select id="tipoAceite" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Consumo de Combustible (L/h):</label>
+            <input id="consumoCombustible" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Consumo de Aceite y Recambio (L/h):</label>
+            <input id="consumoAceite" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Horas Voladas Anuales:</label>
+            <input id="horasVoladas" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Valor Aeronave ($):</label>
+            <input id="valorAeronave" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-700 mb-1">Revisión 100 horas y Repuestos ($):</label>
+          <input id="revision100" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Tiempo Revisión Motor (h):</label>
+            <input id="tiempoRevisionMotor" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Costo Revisión Motor ($):</label>
+            <input id="costoRevisionMotor" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Tiempo Revisión Hélice (h):</label>
+            <input id="tiempoRevisionHelice" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Costo Revisión Hélice ($):</label>
+            <input id="costoRevisionHelice" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Volumen Tolva (L):</label>
+            <input id="volumenTolva" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Franja de Cobertura (m):</label>
+            <input id="franjaCobertura" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Velocidad de Trabajo (km/h):</label>
+            <input id="velocidadTrabajo" type="number" step="0.01" required class="w-full border border-gray-300 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500">
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t border-gray-200 mt-6">
+          <button type="button" id="btnCancelar" class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-xl shadow transition duration-150">
+            Cancelar
+          </button>
+          <button type="submit" id="btnGuardar" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl shadow transition duration-150 font-bold">
+            Guardar Aeronave
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
+    
+  </div>
+  <!-- Clima y dolar -->
+  {% include "includes/api-ext.html" %}
+
+  <!-- Necesario para usar los archivos JS de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="{%static 'js/aeronaves/aeronaves.js'%}"></script>
+</body>
+</html>

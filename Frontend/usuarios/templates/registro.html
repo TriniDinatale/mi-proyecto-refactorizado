@@ -1,0 +1,111 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Registrarme — CotizAir</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="{% static 'css/customs.css' %}">
+  <!-- Fondo/estilo de auth del login -->
+  <link rel="stylesheet" href="{% static 'css/usuarios/login.css' %}">
+  <!-- Para detalles específicos de registro dejo -->
+  <link rel="stylesheet" href="{% static 'css/usuarios/registro.css' %}">
+</head>
+
+<body class="login-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-6 col-lg-4">
+        <div class="card shadow-sm auth-card">
+          <div class="card-body">
+
+            <div class="cotizair-logo text-center">
+              <img src="{% static 'img/logo.png' %}" alt="CotizAir Logo">
+            </div>
+
+            <div id="mensaje-reg" class="alert d-none" role="alert"></div>
+
+            <form id="registroForm" autocomplete="on">
+              <div class="mb-3">
+                <label class="form-label auth-label">Nombre</label>
+                <input class="form-control auth-input-single" name="nombre" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label auth-label">Apellido</label>
+                <input class="form-control auth-input-single" name="apellido">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label auth-label">Email</label>
+                <input class="form-control auth-input-single" type="email" name="email" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label auth-label">Contraseña</label>
+                <div class="input-group">
+                  <input
+                    class="form-control auth-input"
+                    type="password"
+                    name="password1"
+                    id="regPass1"
+                    required>
+                  <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    id="toggleRegPass1"
+                    aria-label="Mostrar contraseña"
+                    aria-pressed="false">
+                    <i class="bi bi-eye" id="toggleRegPass1Icon"></i>
+                  </button>
+                </div>
+                <div class="información">Ingrese al menos 6 caracteres.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label auth-label">Repetir contraseña</label>
+                <div class="input-group">
+                  <input
+                    class="form-control auth-input"
+                    type="password"
+                    name="password2"
+                    id="regPass2"
+                    required>
+                  <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    id="toggleRegPass2"
+                    aria-label="Mostrar contraseña"
+                    aria-pressed="false">
+                    <i class="bi bi-eye" id="toggleRegPass2Icon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn btn-cotizair-success w-100" type="submit">
+                Registrarme
+              </button>
+            </form>
+            <div class="text-center mt-3">
+              <a href="/" class="link-volver">Regresar al inicio</a>
+            </div>
+
+          </div> <!-- card-body -->
+        </div>   <!-- card -->
+      </div>     <!-- col -->
+    </div>       <!-- row -->
+  </div>         <!-- container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  {% include "includes/runtime-config.html" %}
+  <script src="{% static 'js/usuarios/registro.js' %}"></script>
+</body>
+</html>

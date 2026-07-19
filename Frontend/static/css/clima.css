@@ -1,0 +1,25 @@
+/* Caja lateral derecha en desktop */
+.clima-desktop-box {
+    width: 20%;
+}
+
+/* Evita que el clima ocupe toda la pantalla */
+#clima-box {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Icono principal */
+.icono-clima-principal {
+    font-size: 7rem;
+    color: white;
+    filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.18));
+}
+
+/* Iconos del pronóstico */
+.icono-clima-secundario {
+    font-size: 2rem;
+    color: white;
+    filter: drop-shadow(0px 3px 4px rgba(0,0,0,0.1));
+}

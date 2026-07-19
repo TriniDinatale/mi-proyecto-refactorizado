@@ -1,0 +1,142 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Cotización</title>
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/customs.css' %}">
+</head>
+<body>
+  
+  {% include "includes/navbar.html" %}
+
+  <div class="ml-responsive">
+    <form method="post" id="form-cot" class="p-4 my-5 border rounded bg-light shadow-sm">
+      <h2 class="my-3 fw-bold text-center">Nueva Cotización</h2>
+        
+      <div class="py-3">
+        <label class="form-label" for="nombre">Nombre del Cliente</label>
+        <input class="form-control" type="text" name="nombre_cliente" id="nombre">
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">  
+          <label for="servicio" class="form-label">Tipo de Servicio</label>
+          <select name="tipo_servicio" id="servicio" required class="form-select text-center"></select>
+        </div>
+        <div class="col-md-6">
+          <label for="producto" class="form-label">Tipo de Producto</label>
+          <select name="tipo_producto" id="producto" required class="form-select text-center"></select>
+        </div>
+        <div class="col-md-6">
+          <label for="has" class="form-label">Hectáreas (Ha)</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="has" id="has">
+        </div>
+        <div class="col-md-6">
+          <label for="metros" class="form-label">Metros (M)</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="metros" id="metros">
+        </div>
+        <div class="col-md-6">
+          <label for="distancia-lote" class="form-label">Distancia al Lote (Km)</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="distancia_lote" id="distancia-lote">
+        </div>
+      </div>
+
+      <div class="py-3">
+        <label class="form-label" for="aeronave">Aeronave</label>
+        <select name="aeronave" id="aeronave" required class="form-select text-center"></select>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Velocidad de Trabajo (Km/H)</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="velocidad" id="vel-trabajo">
+        </div>
+        <div class="col-md-6">  
+          <label class="form-label">Franja de Cobertura (M)</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="franja" id="franja-cobertura">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Volumen Tolva (L)</label>
+          <p class="text-center vol-tolva"> ... </p>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="kg-ha">Dosis por Ha (Kg,L)</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="kg_ha" id="kg-ha">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Carga de la Tolva</label>
+          <p class="text-center carga-tolva"> ... </p>
+        </div>
+        <div class="col-md-6">  
+          <label class="form-label" for="tiempos">Tiempos</label>
+          <select name="tiempos" id="tiempos" required class="form-select text-center"></select>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center align-items-center">
+        <table class="my-3 w-50 border border-2">
+          <tr>
+            <th class="text-center bg-dark-subtle border border-2">Nombre de medición</th>
+            <td class="text-center t-nombre-medicion"> ... </td>
+          </tr>
+          <tr>
+            <th class="text-center border border-2">Carga (min)</th>
+            <td class="text-center t-carga"> ... </td>
+          </tr>
+          <tr>
+            <th class="text-center bg-dark-subtle border border-2">Rodaje (min)</th>
+            <td class="text-center t-rodaje"> ... </td>
+          </tr>
+          <tr>
+            <th class="text-center border border-2">Viraje (min)</th>
+            <td class="text-center t-viraje"> ... </td>
+          </tr>
+        </table>
+      </div>
+          
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="ferry-b-p">Ferry de Base a Pista en Km</label>
+          <input class="form-control text-center" type="number" step="0.01" min="0" name="ferry_base_a_pista" id="ferry-b-p">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="costo-x-hora">Costo operativo por hora</label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" step="0.01" min="0" name="costo_operativo_por_hora" id="costo-x-hora" class="form-control text-center" placeholder="—" required>
+          </div>
+          <div id="coh-alert" class="form-text text-danger d-none">
+            No hay Costo Operativo activo para la aeronave seleccionada.
+          </div>
+
+        </div>
+      </div>
+      <div class="py-3">
+        <label class="form-label" for="comentario">Comentario Opcional</label>
+        <input type="text" maxlength="200" name="comentario_opcional" id="comentario" class="form-control">
+      </div>
+
+      <div class="d-flex justify-content-center mt-4 pt-3 border-top">
+        <button type="submit" id="btnCalcular" class="btn btn-success fw-bold w-50">
+          Calcular
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Clima y dolar -->
+  {% include "includes/api-ext.html" %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="{% static 'js/cotizaciones/form-cotizacion.js' %}"></script>
+
+</body>
+</html>

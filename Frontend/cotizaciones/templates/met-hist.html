@@ -1,0 +1,52 @@
+{% load static %} 
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light"> <!-- Usamos el modo claro de bootstrap -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Necesario para adaptarlo a la version movile -->
+    <title>Historial y Métricas</title>
+
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+    
+    <!-- Links de bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- importamos el archivo customs.css -->
+    <link rel="stylesheet" href="{% static 'css/customs.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cotizaciones/met-hist.css' %}">
+</head>
+<body>
+  
+  {% include "includes/navbar.html" %} <!-- Importamos el navbar.html -->
+
+    <div class="ml-responsive" >
+        <!-- Metricas-->
+        <div class="bg-light border rounded mt-3 pb-3 px-3 pt-2 ">
+          <h4 class="text-center">Metricas</h4>
+          <div id="metricas"></div>
+        </div>
+        
+        <!-- Historial-->
+        <div class="bg-light position-relative border rounded mt-3 px-3 pt-2">
+            <button 
+              type="button" 
+              id="btnDescargarExcel"
+              class="btn btn-outline-secondary position-absolute end-0 me-3 px-3">
+                <i class="bi bi-download"></i>
+              </button>
+            <h4 class="text-center">Historial de Facturación</h4>
+            <div id="historial"></div>
+
+        </div>
+    </div>
+
+  <!-- Clima y dolar -->
+  {% include "includes/api-ext.html" %}
+
+  <!-- Necesario para usar los archivos JS de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{% static 'js/cotizaciones/met-hist.js' %}"></script>
+</body>
+</html>

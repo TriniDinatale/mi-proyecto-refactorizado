@@ -1,0 +1,136 @@
+body {
+  background-image: url(/static/img/AT-802A-Productivity.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  max-width: 100%;
+}
+
+.row {
+  justify-content: center;
+}
+
+.fondo{
+  width: 120%;
+  height: 120%;
+}
+
+.auth-card {
+  border-radius: 2rem !important;
+  background-color: var(--color-claro) !important;
+  padding: 2rem;
+  border: none;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  width: 100%;
+}
+
+.cotizair-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.cotizair-logo img {
+  width: 14em;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.cotizair-logo h4 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--color-oscuro);
+  line-height: 1;
+}
+
+.cotizair-logo p {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #6c757d;
+  line-height: 1;
+}
+
+.auth-input-single.form-control {
+  border-radius: 1rem !important;
+  border-color: #fff;
+  box-shadow: none !important;
+}
+
+.input-group:has(.auth-input) .input-group-text {
+  background-color: #fff;
+  border-right: none;
+  border-radius: 1rem 0 0 1rem;
+  border-color: #fff;
+  padding-right: 0.25rem;
+  color: #6c757d;
+}
+
+.auth-input.form-control {
+  background-color: #fff;
+  border-left: none;
+  border-radius: 0 1rem 1rem 0;
+  border-color: #fff;
+  box-shadow: none !important;
+}
+
+.btn-cotizair-primary {
+  background-image: linear-gradient(180deg, var(--color-secundario), var(--color-oscuro));
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-cotizair-primary:hover {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+  opacity: 0.9;
+  color: white;
+}
+
+.auth-link-alt {
+  color: var(--color-secundario);
+  font-weight: 600;
+}
+
+.auth-link-alt:hover {
+  color: var(--color-oscuro);
+}
+
+/* Contenedor general */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Estilo del enlace inferior ("Registrarse") */
+.link-registrarse {
+  display: block;
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #444;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.link-registrarse:hover {
+  color: #007bff;
+}

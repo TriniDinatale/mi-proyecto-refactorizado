@@ -1,0 +1,174 @@
+:root {
+  --color-principal: #BDE1FF;
+  --color-secundario: #64B5DA;
+  --color-claro: #CFEAFF;
+  --color-oscuro: #0A5A5D;
+  --color-confirmacion: #1cea5d;
+  --color-editar: #eaa21c;
+  --color-v-claro: #a6eca9;
+  --color-v-secundario: #64da64;
+}
+
+.bg-primario{background-color: var(--color-principal);}
+.bg-secundario{background-color: var(--color-secundario);}
+.bg-claro{background-color: var(--color-claro);}
+.bg-oscuro{background-color: var(--color-oscuro);}
+.bg-confirmacion{background-color: var(--color-confirmacion);}
+.bg-editar{background-color: var(--color-editar);}
+.bg-v-claro{background-color: var(--color-v-claro);}
+.bg-v-secundario{background-color: var(--color-v-secundario);}
+
+/* BOTONES */
+.btn-primario {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-principal);
+  --bs-btn-border-color: var(--color-principal);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-principal) 85%, black);
+}
+.btn-secundario {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-secundario);
+  --bs-btn-border-color: var(--color-secundario);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-secundario) 85%, black);
+}
+.btn-oscuro {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-oscuro);
+  --bs-btn-border-color: var(--color-oscuro);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-oscuro) 85%, black);
+}
+.btn-outline-oscuro {
+  --bs-btn-color: var(--color-oscuro);
+  --bs-btn-border-color: var(--color-oscuro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--color-oscuro);
+  --bs-btn-hover-border-color: var(--color-oscuro);
+
+  transition: all 0.2s ease;
+}
+.btn-editar {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-editar);
+  --bs-btn-border-color: var(--color-editar);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-editar) 85%, black);
+}
+.btn-confirmacion {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-confirmacion);
+  --bs-btn-border-color: var(--color-confirmacion);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-confirmacion) 85%, black);
+}
+
+* {
+  font-family: "Segoe UI","Roboto","Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;
+}
+
+body {
+  background-image: url(/static/img/Fondo.png);
+  background-size:cover ;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.w-20 { width: 20%; }
+
+.ml-responsive {
+  margin: 0 10%;
+}
+
+@media (min-width: 1200px) {
+  .ml-responsive { margin: 0 25%; }
+}
+
+/* -- NAVBAR -- */
+
+.nav-link {
+    font-weight: 500;
+    color: var(--color-oscuro);   
+    transition: all 0.2s ease-in-out; 
+    border-radius: 5px;
+}
+
+.dropdown-toggle.show {
+    background-color: var(--color-secundario);
+    color: #ffffff !important;
+}
+
+.nav-link:hover {
+    background-color: var(--color-secundario);
+    color: white; 
+    transform: translateX(5px);
+    font-weight: 600;
+}
+
+.dropdown-menu {
+    background-color: #fdfdfd; 
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dropdown-item {
+    transition: all 0.15s ease-in-out;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bs-primary-bg-subtle); 
+    color: var(--bs-primary-text-emphasis); 
+    padding-left: 1.8rem; 
+}
+
+.btn-outline-oscuro:hover {
+    transform: scale(1.02); 
+}
+
+.active {
+  background-color: var(--color-secundario) !important;
+  color: white !important;
+  border-color: var(--color-secundario) !important;
+}
+
+/* -- NAVBAR INFERIOR -- */
+.nav-inf{
+  border-radius: 5px;
+}
+.nav-inf-item{
+  color: var(--color-oscuro);
+  border: none
+}
+
+/* ==================================================
+  Estilos para teñir la imagen de la hélice
+==================================================
+*/
+
+/* Establece el tamaño de la imagen 
+  (reemplaza los style="..." del HTML) 
+*/
+.nav-icon-img {
+  width: 1.4em; /* Ajusta este valor si es necesario */
+  height: auto;
+  margin-right: 0.25rem; /* Pequeño espacio con el texto */
+  transition: filter 0.2s ease-in-out;
+}
+
+/* FILTRO EN HOVER / ACTIVE (Blanco)
+  Cuando el link padre (.nav-link o .btn-outline-oscuro)
+  está en :hover o .active, cambiamos el filtro.
+*/
+.nav-link:hover .nav-icon-img,
+.active .nav-icon-img {
+  /* brightness(0) la hace negra.
+    invert(1) la invierte a blanco.
+  */
+  filter: brightness(0) invert(1);
+}
+.dropdown-toggle.show .nav-icon-img {
+    filter: brightness(0) invert(1);
+}
+
+.active .nav-icon-img {
+    filter: brightness(0) invert(1);
+}
